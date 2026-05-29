@@ -1,0 +1,142 @@
+.mojasmc-admin-wrap {
+    padding: 4px 0;
+}
+
+.mojasmc-admin-intro {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-left: 4px solid #2271b1;
+    background: #f0f6fc;
+}
+
+.mojasmc-admin-intro p {
+    margin: 0;
+}
+
+.mojasmc-slides-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 14px 0;
+}
+
+.mojasmc-slides-header h3 {
+    margin: 0;
+}
+
+.mojasmc-slide-row {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid #dcdcde;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: move;
+}
+
+.mojasmc-slide-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.mojasmc-slide-title {
+    font-size: 14px;
+}
+
+.mojasmc-slide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.mojasmc-upload-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.mojasmc-upload-box input[type="url"],
+.mojasmc-upload-box input[type="text"] {
+    margin-bottom: 8px;
+}
+
+.mojasmc-upload-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mojasmc-preview {
+    margin-top: 10px;
+    min-height: 64px;
+    border: 1px dashed #c3c4c7;
+    border-radius: 8px;
+    padding: 8px;
+    background: #f6f7f7;
+}
+
+.mojasmc-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 170px;
+    height: auto;
+    border-radius: 6px;
+}
+
+.mojasmc-shortcode-copy {
+    width: 100%;
+    max-width: 240px;
+    font-family: monospace;
+}
+
+.mojasmc-row-shortcode {
+    font-family: monospace;
+    color: #646970;
+}
+
+.mojasmc-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    gap: 18px;
+    max-width: 1200px;
+    margin-top: 20px;
+}
+
+.mojasmc-settings-card {
+    padding: 18px;
+    border: 1px solid #dcdcde;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.mojasmc-settings-card h2 {
+    margin-top: 0;
+}
+
+.mojasmc-setting-field {
+    margin-bottom: 18px;
+}
+
+.mojasmc-setting-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+.mojasmc-setting-field input[type="number"] {
+    width: 120px;
+}
+
+@media (max-width: 1100px) {
+    .mojasmc-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 782px) {
+    .mojasmc-slide-grid {
+        grid-template-columns: 1fr;
+    }
+}

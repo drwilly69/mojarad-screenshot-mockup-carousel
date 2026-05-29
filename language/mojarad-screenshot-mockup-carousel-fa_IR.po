@@ -1,0 +1,253 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Mojarad Screenshot Mockup Carousel\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-26 16:12+0000\n"
+"PO-Revision-Date: 2026-05-26 17:48+0000\n"
+"Last-Translator: علیرضا مجرد\n"
+"Language-Team: فارسی\n"
+"Language: fa-IR\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.4; wp-6.9.4; php-8.2.15\n"
+"X-Domain: mojarad-screenshot-mockup-carousel"
+
+#: includes/class-mojasmc-cpt.php:26
+msgid "Showcases"
+msgstr "نمونه کار"
+
+#: includes/class-mojasmc-cpt.php:27 includes/class-mojasmc-cpt.php:28
+#: includes/class-mojasmc-cpt.php:29
+msgid "Showcase"
+msgstr "ویترین نمونه کار"
+
+#: includes/class-mojasmc-cpt.php:30
+msgid "Add New"
+msgstr "افزودن جدید"
+
+#: includes/class-mojasmc-cpt.php:31
+msgid "Add New Showcase"
+msgstr "افزودن نمونه کار جدید"
+
+#: includes/class-mojasmc-cpt.php:32
+msgid "Edit Showcase"
+msgstr "ویرایش نمونه کار"
+
+#: includes/class-mojasmc-cpt.php:33
+msgid "New Showcase"
+msgstr "نمونه کار جدید"
+
+#: includes/class-mojasmc-cpt.php:34
+msgid "View Showcase"
+msgstr "دیدن نمونه کار"
+
+#: includes/class-mojasmc-cpt.php:35
+msgid "Search Showcases"
+msgstr "جستجوی نمونه کار"
+
+#: includes/class-mojasmc-cpt.php:36
+msgid "No showcases found"
+msgstr "هیچ نمونه کاری پیدا نشد"
+
+#: includes/class-mojasmc-cpt.php:37
+msgid "No showcases found in Trash"
+msgstr "هیچ نمونه کاری در زباله دان نیست"
+
+#: includes/class-mojasmc-cpt.php:38
+msgid "All Showcases"
+msgstr "همه نمونه کارها"
+
+#: includes/class-mojasmc-cpt.php:88
+msgid "Title"
+msgstr "تیتر"
+
+#: includes/class-mojasmc-cpt.php:89
+msgid "Showcase ID"
+msgstr "ID"
+
+#: includes/class-mojasmc-cpt.php:90 includes/class-mojasmc-meta.php:33
+msgid "Shortcode"
+msgstr "شورتکد"
+
+#: includes/class-mojasmc-cpt.php:91 includes/class-mojasmc-meta.php:24
+#: includes/class-mojasmc-meta.php:76
+msgid "Slides"
+msgstr "اسلاید"
+
+#: includes/class-mojasmc-meta.php:46
+msgid "Save this showcase to generate an ID."
+msgstr "برای ایجاد شورتکد، نمونه کار را ذخیره کنید"
+
+#: includes/class-mojasmc-meta.php:51
+msgid "Showcase ID:"
+msgstr "ID :"
+
+#: includes/class-mojasmc-meta.php:55
+msgid "Use this shortcode:"
+msgstr "استفاده از این شورتکد :"
+
+#: includes/class-mojasmc-meta.php:72
+msgid ""
+"Add one desktop screenshot and one mobile screenshot per slide. If one image "
+"is missing, the plugin will use the built-in fallback image."
+msgstr ""
+"برای هر اسلاید یک اسکرین شات دکستاپ و یک اسکرین شات موبایل اضافه کنید. (اگر "
+"تصویری وارد نکنید، از تصویر پیش فرض استفاده می شود)"
+
+#: includes/class-mojasmc-meta.php:77
+msgid "Add Slide"
+msgstr "افزودن اسلاید"
+
+#: includes/class-mojasmc-meta.php:112
+msgid "Slide"
+msgstr "اسلاید"
+
+#: includes/class-mojasmc-meta.php:113
+msgid "Remove"
+msgstr "حذف"
+
+#: includes/class-mojasmc-meta.php:118
+msgid "Desktop Screenshot"
+msgstr "اسکرین شات (دکستاپ)"
+
+#: includes/class-mojasmc-meta.php:122 includes/class-mojasmc-meta.php:137
+#: includes/class-mojasmc-assets.php:74
+msgid "Choose Image"
+msgstr "انتخاب عکس"
+
+#: includes/class-mojasmc-meta.php:123 includes/class-mojasmc-meta.php:138
+msgid "Clear"
+msgstr "پاک کردن"
+
+#: includes/class-mojasmc-meta.php:133
+msgid "Mobile Screenshot"
+msgstr "اسکرین شات (موبایل)"
+
+#: includes/class-mojasmc-assets.php:75
+msgid "Use this image"
+msgstr "استفاده از این تصویر"
+
+#: includes/class-mojasmc-assets.php:76
+msgid "Remove this slide?"
+msgstr "آیا این اسلاید حذف گردد؟"
+
+#: includes/class-mojasmc-settings.php:55
+#: includes/class-mojasmc-settings.php:158
+msgid "Showcase Settings"
+msgstr "تنظیمات نمونه کار"
+
+#: includes/class-mojasmc-settings.php:56
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/class-mojasmc-settings.php:165
+msgid "Control Colors"
+msgstr "رنگ دکمه ها و کنترل ها"
+
+#: includes/class-mojasmc-settings.php:167
+msgid "Arrow Color"
+msgstr "رنگ فلش ها"
+
+#: includes/class-mojasmc-settings.php:168
+msgid "Arrow Background"
+msgstr "پس زمینه فلش ها"
+
+#: includes/class-mojasmc-settings.php:169
+msgid "Arrow Hover Background"
+msgstr "پس زمینه فلش ها هنگام هاور"
+
+#: includes/class-mojasmc-settings.php:170
+msgid "Dot Color"
+msgstr "رنگ نقطه"
+
+#: includes/class-mojasmc-settings.php:171
+msgid "Active Dot Color"
+msgstr "رنگ نقطه فعال"
+
+#: includes/class-mojasmc-settings.php:175
+msgid "Animation"
+msgstr "انیمیشن"
+
+#: includes/class-mojasmc-settings.php:177
+msgid "Scroll Duration"
+msgstr "زمان اسکرول"
+
+#: includes/class-mojasmc-settings.php:178
+msgid "Start Hold"
+msgstr "مکث ابتدایی"
+
+#: includes/class-mojasmc-settings.php:179
+msgid "End Hold"
+msgstr "مکث انتهایی"
+
+#: includes/class-mojasmc-settings.php:180
+msgid "Autoplay"
+msgstr "پخش خودکار"
+
+#: includes/class-mojasmc-settings.php:181
+msgid "Pause on Hover"
+msgstr "مکث هنگام هاور"
+
+#: includes/class-mojasmc-settings.php:185
+msgid "Layout"
+msgstr "لایه ها"
+
+#: includes/class-mojasmc-settings.php:187
+msgid "Maximum Width"
+msgstr "بیشترین عرض"
+
+#: includes/class-mojasmc-settings.php:188
+msgid "Controls Bottom Position"
+msgstr "محل دکمه کنترل"
+
+#: includes/class-mojasmc-settings.php:189
+msgid "Device Shadow"
+msgstr "سایه دستگاه"
+
+#: includes/class-mojasmc-settings.php:254
+msgid "Yes"
+msgstr "بله"
+
+#: includes/class-mojasmc-settings.php:255
+msgid "No"
+msgstr "خیر"
+
+#: includes/class-mojasmc-shortcode.php:104
+msgid "Showcase controls"
+msgstr "کنترل نمونه کار"
+
+#: includes/class-mojasmc-shortcode.php:105
+msgid "Previous slide"
+msgstr "اسلاید قبلی"
+
+#: includes/class-mojasmc-shortcode.php:113
+msgid "Go to slide %d"
+msgstr "برو به اسلاید %d"
+
+#: includes/class-mojasmc-shortcode.php:118
+msgid "Next slide"
+msgstr "اسلاید بعدی"
+
+#. Name of the plugin
+msgid "Mojarad Screenshot Mockup Carousel"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"Display long website screenshots inside responsive desktop and mobile "
+"mockups with smooth synchronized scrolling and carousel transitions."
+msgstr ""
+"نماش اسکرین شات های طولانی از نمونه کارهای سایت های طراحی شده شما به صورت "
+"واکنش گرا، نمایش تصویر همزمان موبایل و دکستاپ برای نمایش تبحر شما در ساخت "
+"سایت واکنش گرا"
+
+#. Author of the plugin
+msgid "Alireza Mojarad"
+msgstr "علیرضا مجرد"
+
+#. Author URI of the plugin
+msgid "https://mojarad.ir"
+msgstr ""

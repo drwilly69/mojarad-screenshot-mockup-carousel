@@ -23,6 +23,7 @@ class MOJASMC_Shortcode
         $atts = shortcode_atts(
             [
                 'id' => 0,
+                'limit' => 0,
             ],
             $atts,
             'mojasmc_showcase'
@@ -43,6 +44,16 @@ class MOJASMC_Shortcode
         $slides = get_post_meta($post_id, '_mojasmc_slides', true);
 
         if (!is_array($slides) || empty($slides)) {
+            return '';
+        }
+
+        $limit = absint($atts['limit']);
+
+        if ($limit > 0) {
+            $slides = array_slice($slides, 0, $limit);
+        }
+
+        if (empty($slides)) {
             return '';
         }
 
@@ -70,7 +81,7 @@ class MOJASMC_Shortcode
         ?>
         <section
             id="<?php echo esc_attr($uid); ?>"
-            class="mojasmc-showcase <?php echo $settings['shadow'] === 'yes' ? 'mojasmc-has-shadow' : 'mojasmc-no-shadow'; ?>"
+            class="mojasmc-showcase mojasmc-is-idle <?php echo $settings['shadow'] === 'yes' ? 'mojasmc-has-shadow' : 'mojasmc-no-shadow'; ?>"
             style="<?php echo esc_attr($style); ?>"
             data-scroll-duration="<?php echo esc_attr(absint($settings['scroll_duration'])); ?>"
             data-start-hold="<?php echo esc_attr(absint($settings['start_hold'])); ?>"
@@ -83,21 +94,39 @@ class MOJASMC_Shortcode
                     <div class="mojasmc-device-combo">
                         <?php foreach ($slides as $index => $slide): ?>
                             <?php
-                            $desktop = isset($slide['desktop']) && $slide['desktop'] ? $slide['desktop'] : MOJASMC_URL . 'assets/images/default-desktop.png';
-                            $mobile = isset($slide['mobile']) && $slide['mobile'] ? $slide['mobile'] : MOJASMC_URL . 'assets/images/default-mobile.png';
+                            $desktop = $this->get_image_data($slide, 'desktop');
+                            $mobile = $this->get_image_data($slide, 'mobile');
                             ?>
                             <div class="mojasmc-slide <?php echo $index === 0 ? 'is-active' : ''; ?>" data-slide="<?php echo esc_attr($index); ?>">
                                 <div class="mojasmc-screen mojasmc-laptop-screen">
-                                    <img class="mojasmc-scroll-img" src="<?php echo esc_url($desktop); ?>" alt="" loading="eager">
+                                    <img
+                                        class="mojasmc-scroll-img"
+                                        src="<?php echo esc_url($this->transparent_placeholder()); ?>"
+                                        data-src="<?php echo esc_url($desktop['url']); ?>"
+                                        width="<?php echo esc_attr($desktop['width']); ?>"
+                                        height="<?php echo esc_attr($desktop['height']); ?>"
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
                                 </div>
 
                                 <div class="mojasmc-screen mojasmc-mobile-screen">
-                                    <img class="mojasmc-scroll-img" src="<?php echo esc_url($mobile); ?>" alt="" loading="eager">
+                                    <img
+                                        class="mojasmc-scroll-img"
+                                        src="<?php echo esc_url($this->transparent_placeholder()); ?>"
+                                        data-src="<?php echo esc_url($mobile['url']); ?>"
+                                        width="<?php echo esc_attr($mobile['width']); ?>"
+                                        height="<?php echo esc_attr($mobile['height']); ?>"
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
                                 </div>
                             </div>
                         <?php endforeach; ?>
 
-                        <img class="mojasmc-mockup-overlay" src="<?php echo esc_url(MOJASMC_URL . 'assets/images/mockup-combo.png'); ?>" alt="" loading="eager">
+                        <img class="mojasmc-mockup-overlay" src="<?php echo esc_url(MOJASMC_URL . 'assets/images/mockup-combo.png'); ?>" alt="" loading="eager" decoding="async">
                     </div>
 
                     <?php if (count($slides) > 1): ?>
@@ -124,6 +153,53 @@ class MOJASMC_Shortcode
         <?php
 
         return ob_get_clean();
+    }
+
+    private function get_image_data($slide, $type)
+    {
+        $id_key = $type . '_id';
+
+        $fallbacks = [
+            'desktop' => [
+                'url' => MOJASMC_URL . 'assets/images/default-desktop.png',
+                'width' => 1440,
+                'height' => 2600,
+            ],
+            'mobile' => [
+                'url' => MOJASMC_URL . 'assets/images/default-mobile.png',
+                'width' => 430,
+                'height' => 2200,
+            ],
+        ];
+
+        $fallback = $fallbacks[$type];
+
+        if (isset($slide[$id_key]) && absint($slide[$id_key]) > 0) {
+            $image = wp_get_attachment_image_src(absint($slide[$id_key]), 'full');
+
+            if (is_array($image) && !empty($image[0])) {
+                return [
+                    'url' => $image[0],
+                    'width' => isset($image[1]) ? absint($image[1]) : $fallback['width'],
+                    'height' => isset($image[2]) ? absint($image[2]) : $fallback['height'],
+                ];
+            }
+        }
+
+        if (isset($slide[$type]) && $slide[$type]) {
+            return [
+                'url' => esc_url_raw($slide[$type]),
+                'width' => $fallback['width'],
+                'height' => $fallback['height'],
+            ];
+        }
+
+        return $fallback;
+    }
+
+    private function transparent_placeholder()
+    {
+        return 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
     }
 
     private function resolve_post_id($public_id)

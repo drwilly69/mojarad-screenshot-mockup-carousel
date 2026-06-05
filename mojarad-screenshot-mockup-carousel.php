@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mojarad Screenshot Mockup Carousel
  * Description: Display long website screenshots inside responsive desktop and mobile mockups with smooth synchronized scrolling and carousel transitions.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: Alireza Mojarad
  * Author URI: https://mojarad.ir
  * Requires at least: 6.0
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MOJASMC_VERSION', '1.0.1');
+define('MOJASMC_VERSION', '1.1.0');
 define('MOJASMC_FILE', __FILE__);
 define('MOJASMC_PATH', plugin_dir_path(__FILE__));
 define('MOJASMC_URL', plugin_dir_url(__FILE__));
@@ -43,6 +43,8 @@ final class MOJASMC_Plugin
 
     private function __construct()
     {
+        add_action('plugins_loaded', [$this, 'load_textdomain']);
+
         new MOJASMC_CPT();
         new MOJASMC_Meta();
         new MOJASMC_Settings();
@@ -51,6 +53,15 @@ final class MOJASMC_Plugin
 
         register_activation_hook(MOJASMC_FILE, [$this, 'activate']);
         register_deactivation_hook(MOJASMC_FILE, [$this, 'deactivate']);
+    }
+
+    public function load_textdomain()
+    {
+        load_plugin_textdomain(
+            'mojarad-screenshot-mockup-carousel',
+            false,
+            dirname(MOJASMC_BASENAME) . '/languages'
+        );
     }
 
     public function activate()
